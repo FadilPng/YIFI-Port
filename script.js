@@ -7,17 +7,17 @@ const slidesData = [
   {
     title: ["Make Your", "Ide Come", "True"],
     desc: "Kami membantu Anda mewujudkan ide menjadi aplikasi web yang modern dan responsif.",
-    image: "assets/2.jpeg",
+    image: "assets/1.jpeg",
   },
   {
     title: ["Build Your", "Dream", "Website"],
     desc: "Desain menarik, performa cepat, dan kode yang bersih untuk produk digital Anda.",
-    image: "assets/3.jpeg",
+    image: "assets/2.jpeg",
   },
   {
     title: ["Let's Create", "Something", "Great"],
     desc: "Tim profesional kami siap mengubah visi Anda menjadi kenyataan digital.",
-    image: "assets/4.jpeg",
+    image: "assets/3.jpeg",
   },
 ];
 
@@ -334,6 +334,49 @@ function setupContactForm() {
   });
 }
 
+// ============ MOBILE NAV (HAMBURGER) ============
+function setupMobileNav() {
+  const toggle = document.getElementById("navToggle");
+  const menu = document.getElementById("navMenu");
+  if (!toggle || !menu) return;
+
+  const closeMenu = () => {
+    toggle.classList.remove("is-open");
+    menu.classList.remove("is-open");
+    document.body.classList.remove("nav-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Buka menu");
+  };
+
+  const openMenu = () => {
+    toggle.classList.add("is-open");
+    menu.classList.add("is-open");
+    document.body.classList.add("nav-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Tutup menu");
+  };
+
+  toggle.addEventListener("click", () => {
+    if (menu.classList.contains("is-open")) closeMenu();
+    else openMenu();
+  });
+
+  // Tutup pas klik link mana pun
+  menu.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  // Tutup pas resize ke desktop
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 860) closeMenu();
+  });
+
+  // Tutup pas tekan Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+}
+
 // ============ INIT ============
 document.addEventListener("DOMContentLoaded", () => {
   renderSlides();
@@ -394,9 +437,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.getElementById("btnDownloadCV")?.addEventListener("click", downloadCV);
+  // Tombol Download CV di-disable (CV belum tersedia)
+  // document.getElementById("btnDownloadCV")?.addEventListener("click", downloadCV);
 
   setupNavActive();
   setupContactForm();
+  setupMobileNav();
   startAutoSlide();
 });

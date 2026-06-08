@@ -128,6 +128,47 @@ svg {
   border-radius: 999px;
 }
 
+/* ============ HAMBURGER ============ */
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0;
+  cursor: pointer;
+  z-index: 200;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+  pointer-events: none;
+}
+.nav-toggle.is-open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.is-open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Lock scroll saat menu mobile terbuka */
+body.nav-open {
+  overflow: hidden;
+}
+
 .btn-download {
   display: inline-flex;
   align-items: center;
@@ -876,34 +917,9 @@ svg {
 }
 
 @media (max-width: 768px) {
-  .nav-container {
-    justify-content: center;
-    gap: 1rem;
-    padding: 14px 0;
-    min-height: auto;
-  }
-
-  .nav-menu {
-    gap: 1rem;
-    justify-content: center;
-  }
-
-  .nav-link {
-    font-size: 0.9rem;
-  }
-
-  .nav-link.active::after {
-    bottom: -5px;
-  }
-
-  .btn-download {
-    font-size: 0.85rem;
-    padding: 12px 15px;
-  }
-
   .hero {
-    padding: 60px 3rem;
-    min-height: 460px;
+    padding: 48px 1.25rem;
+    min-height: auto;
   }
 
   .hero::before {
@@ -970,7 +986,16 @@ svg {
   }
 
   .hero {
-    padding: 48px 2.5rem;
+    padding: 40px 1rem;
+  }
+
+  .hero::before {
+    inset: 14px 6px;
+    border-radius: var(--radius-lg);
+  }
+
+  .slide-title {
+    font-size: clamp(2rem, 9vw, 3rem);
   }
 
   .slide-desc {
@@ -1113,24 +1138,115 @@ svg {
 }
 
 .nav-container {
-  width: min(1280px, calc(100% - 64px)) !important;
-  max-width: 1280px !important;
-  margin: 0 auto !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 24px !important;
-  flex-wrap: nowrap !important;
+  width: min(1280px, calc(100% - 32px));
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: nowrap;
 }
 
 .brand {
-  margin-right: 0 !important;
-  flex: 0 0 auto !important;
+  margin-right: 0;
+  flex: 0 0 auto;
 }
 
 .nav-menu {
-  margin-left: auto !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ============ MOBILE NAV (<= 860px) ============ */
+@media (max-width: 860px) {
+  .navbar {
+    z-index: 150;
+  }
+
+  .nav-container {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    min-height: 64px;
+    overflow: visible;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .nav-toggle {
+    display: flex !important;
+    order: 3;
+    flex: 0 0 44px;
+  }
+
+  /* Drawer */
+  .nav-menu {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    z-index: 140;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 16px 20px 24px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgba(16, 23, 19, 0.08);
+    transform: translateY(-12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .nav-menu.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-menu li {
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-menu li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-link {
+    display: block;
+    width: 100%;
+    padding: 14px 4px;
+    font-size: 1rem;
+  }
+
+  .nav-link.active::after {
+    display: none;
+  }
+  .nav-link.active {
+    color: var(--accent);
+  }
+
+  .btn-download {
+    order: 2;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
 }

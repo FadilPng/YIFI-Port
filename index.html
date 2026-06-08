@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YIFI - Make Your Ide Come True</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============ NAVBAR ============ -->
+    <header class="navbar" id="navbar">
+    <nav class="nav-container">
+      <a href="#beranda" class="brand" aria-label="YIFI Beranda">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="assets/logo-yifi.png" alt="Logo YIFI" />
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">YIFI</div>
+          <div class="brand-tagline">Your Idea, Finish Instantly</div>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li>
+          <a href="#beranda" class="nav-link active" data-nav="beranda"
+            >Beranda</a
+          >
+        </li>
+        <li>
+          <a href="#tentang" class="nav-link" data-nav="tentang">Tentang</a>
+        </li>
+        <li>
+          <a href="#portofolio" class="nav-link" data-nav="portofolio"
+            >Portofolio</a
+          >
+        </li>
+        <li>
+          <a href="#kontak" class="nav-link" data-nav="kontak">Kontak</a>
+        </li>
+      </ul>
+      <button class="btn-download" id="btnDownloadCV" disabled aria-disabled="true" title="CV belum tersedia">
+        CV Coming Soon
+      </button>
+    </nav>
+  </header>
+
+    <!-- ============ HERO / SLIDER ============ -->
+    <section id="beranda" class="hero">
+      <button class="slider-arrow slider-prev" id="sliderPrev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+        </svg>
+      </button>
+
+      <div class="hero-content">
+        <div class="slides" id="slides">
+          <!-- Slides di-render oleh JS -->
+          
+        </div>
+        
+
+        <div class="slider-dots" id="sliderDots">
+          <!-- Dots di-render oleh JS -->
+        </div>
+      </div>
+      <figure class="hero-photo" id="heroPhotoWrap" data-missing-src="assets/1.jpeg">
+        <img
+          id="heroPhoto"
+          src="assets/1.jpeg"
+          alt="Hero utama"
+        />
+      </figure>
+      <button class="slider-arrow slider-next" id="sliderNext" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- ============ TENTANG ============ -->
+    <section id="tentang" class="about">
+      <div class="about-container">
+        <div class="about-image">
+          <div class="image-placeholder">
+            <img src="assets/logo-yifi.png" alt="Logo YIFI" style="height: 50%;"/>
+          </div>
+        </div>
+        <div class="about-text">
+          <p class="about-label">Tentang Kami</p>
+          <h2 class="about-title">
+            Kami Adalah Seorang <span class="highlight">Developer</span> berbasis
+            <span class="highlight">Web Application</span>
+          </h2>
+          <p class="about-desc">
+            Kami menyediakan layanan pengembangan website, aplikasi web, dan aplikasi mobile untuk berbagai kebutuhan akademik maupun bisnis. Setiap proyek dikerjakan dengan memperhatikan kualitas kode, desain modern, performa optimal, serta ketepatan waktu pengerjaan. Mulai dari landing page, sistem informasi, dashboard administrasi, hingga aplikasi Android, kami siap membantu mewujudkan solusi digital yang sesuai dengan kebutuhan Anda  
+          </p>
+          <div class="about-buttons">
+            <button class="btn-project" data-project="1">Landing Page</button>
+            <button class="btn-project" data-project="2">Web Application</button>
+            <button class="btn-project" data-project="3">Mobile Application</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTOFOLIO ============ -->
+    <section id="portofolio" class="projects">
+      <h2 class="projects-title">Project Terbaru Kami</h2>
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Project card di-render oleh JS -->
+      </div>
+    </section>
+
+
+    <!-- ============ KONTAK ============ -->
+    <section id="kontak" class="contact">
+      <div class="contact-container">
+        <h2 class="contact-title">Siap Diskusi Project?</h2>
+        <p class="contact-desc">
+          Ceritakan kebutuhan website atau aplikasi Anda, kami akan bantu susun solusi yang modern dan rapi.
+        </p>
+        <form class="contact-form" id="contactForm">
+          <input type="text" id="nama" name="nama" placeholder="Nama Anda" />
+          <input type="email" id="email" name="email" placeholder="Email aktif" />
+          <textarea id="pesan" name="pesan" placeholder="Tulis pesan atau kebutuhan project"></textarea>
+          <button type="submit" class="btn-submit">Kirim Pesan</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <p>© <span id="year"></span> WebDev Studio. All rights reserved.</p>
+    </footer>
+
+    <!-- ============ MODAL ============ -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <button class="modal-close" id="modalClose" aria-label="Close">
+        </button>
+        <div class="modal-image" id="modalImage">
+            <img src="patompo.png" alt="Logo YIFI" />
+        </div>
+        <div class="modal-content">
+          <p class="modal-label" id="modalLabel">Project Detail</p>
+          <h3 class="modal-title" id="modalTitle">Project 1</h3>
+          <p class="modal-desc" id="modalDesc">
+            Deskripsi project akan ditampilkan di sini.
+          </p>
+          <div class="modal-tags" id="modalTags"></div>
+          <div class="modal-actions">
+            <a href="#" class="btn-visit" id="btnVisit" target="_blank"
+              >Kunjungi Website</a
+            >
+            <button class="btn-close-modal" id="btnCloseModal">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ TOAST ============ -->
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="script.js"></script>
+  <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a087f1ac2d4881c2',t:'MTc4MDkyMjIwNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

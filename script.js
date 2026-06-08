@@ -46,14 +46,6 @@ const projectsData = {
     url: "https://example.com/project-3",
     image: "assets/aplikasi mobile.png",
   },
-  4: {
-    title: "Project 4 - Mobile App Landing",
-    label: "Landing Page",
-    desc: "Landing page untuk peluncuran aplikasi mobile dengan animasi smooth, demo interaktif, dan call-to-action yang convert-friendly.",
-    tags: ["Next.js", "Framer Motion", "TypeScript"],
-    url: "https://example.com/project-4",
-    image: "assets/project-4.jpeg",
-  },
 };
 
 const projectCards = [
@@ -74,12 +66,6 @@ const projectCards = [
     title: "Aplikasi Mobile",
     subtitle: "Mobile Application",
     image: "assets/aplikasi mobile.png",
-  },
-  {
-    id: 4,
-    title: "Mobile App Landing",
-    subtitle: "Landing Page",
-    image: "assets/project-4.jpeg",
   },
 ];
 
